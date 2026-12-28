@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_laundry_order" model="ir.sequence">
+            <field name="name">Nomor Order Laundry</field>
+            <field name="code">laundry.order</field>
+            <field name="prefix">LDR/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="service_kiloan_reguler" model="laundry.service">
+            <field name="name">Cuci Komplit Reguler (Cuci + Kering + Setrika)</field>
+            <field name="service_type">kiloan</field>
+            <field name="unit">kg</field>
+            <field name="price">8000</field>
+            <field name="duration_hours">48</field>
+        </record>
+        <record id="service_kiloan_express" model="laundry.service">
+            <field name="name">Cuci Komplit Express 6 Jam</field>
+            <field name="service_type">express</field>
+            <field name="unit">kg</field>
+            <field name="price">15000</field>
+            <field name="duration_hours">6</field>
+        </record>
+        <record id="service_dryclean_jas" model="laundry.service">
+            <field name="name">Dry Clean Jas / Blazer / Kebaya</field>
+            <field name="service_type">dry_clean</field>
+            <field name="unit">pcs</field>
+            <field name="price">35000</field>
+            <field name="duration_hours">48</field>
+        </record>
+        <record id="service_bedcover" model="laundry.service">
+            <field name="name">Cuci Bedcover / Selimut Besar</field>
+            <field name="service_type">dry_clean</field>
+            <field name="unit">pcs</field>
+            <field name="price">40000</field>
+            <field name="duration_hours">72</field>
+        </record>
+        <record id="service_sepatu" model="laundry.service">
+            <field name="name">Deep Clean Sepatu Sneakers</field>
+            <field name="service_type">dry_clean</field>
+            <field name="unit">pasang</field>
+            <field name="price">45000</field>
+            <field name="duration_hours">48</field>
+        </record>
+
+        <record id="locker_a01" model="laundry.locker">
+            <field name="name">Express Locker A-01</field>
+            <field name="code">A-01</field>
+            <field name="size">small</field>
+        </record>
+        <record id="locker_a02" model="laundry.locker">
+            <field name="name">Express Locker A-02</field>
+            <field name="code">A-02</field>
+            <field name="size">medium</field>
+        </record>
+        <record id="locker_a03" model="laundry.locker">
+            <field name="name">Express Locker A-03</field>
+            <field name="code">A-03</field>
+            <field name="size">medium</field>
+        </record>
+        <record id="locker_b01" model="laundry.locker">
+            <field name="name">Express Locker B-01 (Large)</field>
+            <field name="code">B-01</field>
+            <field name="size">large</field>
+        </record>
+    </data>
+</odoo>

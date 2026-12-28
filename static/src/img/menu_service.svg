@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="28" fill="#DCFCE7"/>
+  <path d="M36 28 L72 28 L94 50 L62 82 L40 60 L36 28 Z" fill="#FFFFFF" stroke="#16A34A" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="52" cy="44" r="5" fill="#22C55E"/>
+  <path d="M62 66 L76 52" stroke="#86EFAC" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="82" cy="84" r="15" fill="#16A34A"/>
+  <text x="82" y="90" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="16">Rp</text>
+</svg>

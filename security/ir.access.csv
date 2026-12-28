@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_laundry_service_user,Laundry Service: User,laundry.service,base.group_user,crud,
+access_laundry_locker_user,Laundry Locker: User,laundry.locker,base.group_user,crud,
+access_laundry_order_user,Laundry Order: User,laundry.order,base.group_user,crud,
+access_laundry_order_line_user,Laundry Order Line: User,laundry.order.line,base.group_user,crud,
+access_laundry_order_audit_user,Laundry Order Audit: User,laundry.order.audit,base.group_user,crud,
+access_laundry_sync_config_user,Laundry Sync Config: User,laundry.sync.config,base.group_user,crud,
+access_laundry_user_password_wizard_user,Laundry User Password Wizard: User,laundry.user.password.wizard,base.group_user,crud,

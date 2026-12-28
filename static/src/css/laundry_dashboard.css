@@ -1,0 +1,319 @@
+.aang_laundry_dashboard {
+    height: 100%;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #f8fbff 0%, #fdf4ff 50%, #f0f9ff 100%);
+    padding: 24px 28px 48px 28px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+}
+
+.al_hero_bar {
+    background: linear-gradient(120deg, #e0f2fe 0%, #ede9fe 52%, #fce7f3 100%);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    margin-bottom: 22px;
+}
+
+.al_hero_title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+.al_hero_subtitle {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.al_hero_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.al_btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.al_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.al_btn_primary {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #ffffff;
+}
+
+.al_btn_pastel {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.al_btn_pink {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #ffffff;
+}
+
+/* KPI Strip */
+.al_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.al_kpi_card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    border-left: 5px solid #38bdf8;
+}
+
+.al_kpi_card.kpi_lavender { border-left-color: #8b5cf6; }
+.al_kpi_card.kpi_pink { border-left-color: #ec4899; }
+.al_kpi_card.kpi_mint { border-left-color: #10b981; }
+.al_kpi_card.kpi_amber { border-left-color: #f59e0b; }
+
+.al_kpi_label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748b;
+}
+
+.al_kpi_value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 6px;
+}
+
+.al_kpi_meta {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Section Heading */
+.al_section_header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.al_section_title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* Menu Launcher Grid (Kotak-Kotak Menu + Logo 1:1) */
+.al_menu_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.al_menu_card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 20px;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.al_menu_card:hover {
+    transform: translateY(-5px);
+    border-color: #818cf8;
+    box-shadow: 0 14px 28px rgba(99, 102, 241, 0.14);
+}
+
+.al_menu_badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.al_menu_logo_wrap {
+    width: 92px;
+    height: 92px;
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.al_menu_logo_wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.al_menu_name {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+}
+
+.al_menu_desc {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0 0 14px 0;
+}
+
+.al_menu_cta {
+    margin-top: auto;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+/* Slicer Filter Periode (Power BI Style) */
+.al_slicer_group {
+    display: inline-flex;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.al_slicer_btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.al_slicer_btn.active {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #ffffff;
+}
+
+/* Charts Grid */
+.al_charts_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.al_chart_card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.al_chart_title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+}
+
+.al_canvas_box {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+/* Tabel Ringkas Order Terbaru */
+.al_table_card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+}
+
+.al_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.al_table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.al_table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+.al_table tr:hover td {
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.al_pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.al_pill_paid { background: #dcfce7; color: #166534; }
+.al_pill_dp { background: #fef3c7; color: #92400e; }
+.al_pill_unpaid { background: #ffe4e6; color: #9f1239; }

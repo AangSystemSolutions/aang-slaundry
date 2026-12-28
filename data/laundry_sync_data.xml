@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sync_config_default" model="laundry.sync.config">
+            <field name="name">Koneksi Google Drive &amp; Sheets (Aang's Laundry)</field>
+            <field name="drive_folder_url">https://drive.google.com/drive/folders/18HudeeMHBnS_9NRx06xngucIvC5AB3Hs?usp=sharing</field>
+            <field name="spreadsheet_url">https://docs.google.com/spreadsheets/d/1vdWNaTwH7jd6S30vkCuay1Dn1fYaaWb5AEUrkq7JSXE/edit?usp=sharing</field>
+            <field name="auto_sync" eval="True"/>
+        </record>
+    </data>
+</odoo>

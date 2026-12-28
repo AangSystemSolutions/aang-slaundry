@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="aang_laundry.Dashboard">
+        <div class="aang_laundry_dashboard">
+            <div class="al_hero_bar">
+                <div>
+                    <h1 class="al_hero_title">
+                        <t t-if="this.state.mode === 'launcher'">Aang's Laundry &amp; Express</t>
+                        <t t-else="">Analitik Eksekutif &#8212; Power BI View</t>
+                    </h1>
+                    <p class="al_hero_subtitle">
+                        Login aktif: <strong><t t-out="this.state.current_user.name"/></strong>
+                        <t t-if="this.state.current_user.login"> (<t t-out="this.state.current_user.login"/>)</t>
+                    </p>
+                </div>
+                <div class="al_hero_actions">
+                    <button t-if="this.state.mode === 'analytics'" class="al_btn al_btn_pastel" t-on-click="() => this.backToLauncher()">&#8592; Kembali ke Menu Utama</button>
+                    <button class="al_btn al_btn_primary" t-on-click="() => this.openNewOrder()">+ Buat Order Baru</button>
+                    <button class="al_btn al_btn_pastel" t-on-click="() => this.syncAllToSheets()" t-att-disabled="this.state.syncing">
+                        <t t-if="this.state.syncing">Menyinkronkan...</t>
+                        <t t-else="">&#9729; Push Semua ke Sheets</t>
+                    </button>
+                    <button class="al_btn al_btn_pastel" t-on-click="() => this.switchLogin()">Ganti Akun Login</button>
+                    <button class="al_btn al_btn_pastel" t-on-click="() => this.refreshDashboard()">&#8635; Refresh</button>
+                </div>
+            </div>
+
+            <div class="al_kpi_grid">
+                <div class="al_kpi_card"><div class="al_kpi_label">Total Omzet</div><div class="al_kpi_value" t-out="this.formatRupiah(this.state.kpis.total_revenue)"/><div class="al_kpi_meta"><t t-out="this.state.kpis.total_orders"/> transaksi tercatat</div></div>
+                <div class="al_kpi_card kpi_pink"><div class="al_kpi_label">Order Sedang Proses</div><div class="al_kpi_value"><t t-out="this.state.kpis.active_orders"/> Order</div><div class="al_kpi_meta">Cuci, kering, setrika &amp; siap ambil</div></div>
+                <div class="al_kpi_card kpi_lavender"><div class="al_kpi_label">Total Berat Cucian</div><div class="al_kpi_value"><t t-out="this.state.kpis.total_weight"/> Kg</div><div class="al_kpi_meta">Akumulasi layanan kiloan</div></div>
+                <div class="al_kpi_card kpi_mint"><div class="al_kpi_label">Express Locker</div><div class="al_kpi_value"><t t-out="this.state.kpis.available_lockers"/> / <t t-out="this.state.kpis.total_lockers"/></div><div class="al_kpi_meta"><t t-out="this.state.kpis.occupied_lockers"/> loker sedang terisi</div></div>
+                <div class="al_kpi_card kpi_amber"><div class="al_kpi_label">Sisa Belum Bayar</div><div class="al_kpi_value" t-out="this.formatRupiah(this.state.kpis.unpaid_amount)"/><div class="al_kpi_meta"><t t-out="this.state.kpis.paid_orders"/> order sudah lunas</div></div>
+            </div>
+
+            <t t-if="this.state.mode === 'launcher'">
+                <div class="al_section_header"><h2 class="al_section_title">Menu Utama Sistem Laundry</h2></div>
+                <div class="al_menu_grid">
+                    <t t-foreach="this.menuCards" t-as="card" t-key="card.id">
+                        <div class="al_menu_card" t-on-click="() => this.onMenuClick(card)">
+                            <span class="al_menu_badge" t-out="card.badge"/>
+                            <div class="al_menu_logo_wrap"><img t-att-src="card.img" t-att-alt="card.name"/></div>
+                            <h3 class="al_menu_name" t-out="card.name"/>
+                            <p class="al_menu_desc" t-out="card.desc"/>
+                            <span class="al_menu_cta">Buka Menu &#8594;</span>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="al_section_header">
+                    <h2 class="al_section_title">Filter Periode Analitik</h2>
+                    <div class="al_hero_actions">
+                        <div class="al_slicer_group">
+                            <button t-att-class="'al_slicer_btn ' + (this.state.period === 'today' ? 'active' : '')" t-on-click="() => this.setPeriod('today')">Hari Ini</button>
+                            <button t-att-class="'al_slicer_btn ' + (this.state.period === '7d' ? 'active' : '')" t-on-click="() => this.setPeriod('7d')">7 Hari</button>
+                            <button t-att-class="'al_slicer_btn ' + (this.state.period === '30d' ? 'active' : '')" t-on-click="() => this.setPeriod('30d')">30 Hari</button>
+                            <button t-att-class="'al_slicer_btn ' + (this.state.period === 'all' ? 'active' : '')" t-on-click="() => this.setPeriod('all')">Semua Data</button>
+                        </div>
+                        <button class="al_btn al_btn_pastel" t-on-click="() => this.openNativePivot()">Buka Tabel Pivot Odoo</button>
+                    </div>
+                </div>
+                <div class="al_charts_grid">
+                    <div class="al_chart_card"><h3 class="al_chart_title">Tren Omzet Harian (Rp)</h3><div class="al_canvas_box"><canvas t-ref="this.revChart.ref"/></div></div>
+                    <div class="al_chart_card"><h3 class="al_chart_title">Kontribusi Omzet per Kategori Layanan</h3><div class="al_canvas_box"><canvas t-ref="this.serviceChart.ref"/></div></div>
+                    <div class="al_chart_card"><h3 class="al_chart_title">Distribusi Status Operasional Cucian</h3><div class="al_canvas_box"><canvas t-ref="this.stateChart.ref"/></div></div>
+                    <div class="al_chart_card"><h3 class="al_chart_title">Komposisi Metode Pembayaran</h3><div class="al_canvas_box"><canvas t-ref="this.payChart.ref"/></div></div>
+                </div>
+                <div class="al_table_card">
+                    <h3 class="al_chart_title">6 Transaksi Terbaru (Klik baris untuk buka detail)</h3>
+                    <table class="al_table">
+                        <thead><tr><th>No. Order</th><th>Tanggal</th><th>Pelanggan</th><th>Layanan</th><th>Berat</th><th>Tagihan</th><th>Editor &amp; Role</th><th>Pembayaran</th></tr></thead>
+                        <tbody>
+                            <t t-foreach="this.state.recent_orders" t-as="o" t-key="o.id">
+                                <tr t-on-click="() => this.openOrderForm(o.id)">
+                                    <td><strong t-out="o.name"/></td>
+                                    <td t-out="o.date"/>
+                                    <td t-out="o.customer"/>
+                                    <td t-out="o.service_type"/>
+                                    <td><t t-out="o.weight"/> Kg</td>
+                                    <td><strong t-out="this.formatRupiah(o.amount)"/></td>
+                                    <td><t t-out="o.editor"/> <small class="text-muted">(<t t-out="o.role"/>)</small></td>
+                                    <td>
+                                        <span t-if="o.payment_status === 'paid'" class="al_pill al_pill_paid">Lunas</span>
+                                        <span t-elif="o.payment_status === 'dp'" class="al_pill al_pill_dp">DP</span>
+                                        <span t-else="" class="al_pill al_pill_unpaid">Belum Bayar</span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
