@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aang's Laundry &amp; Express — Portal Tracking &amp; Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #5b21b6;
+      --primary-soft: #ede9fe;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f3e8ff 0%, var(--bg) 260px);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    header.topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button, a.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover, a.btn:hover { transform: translateY(-1px); background: #f8fafc; }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: #4c1d95; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--warn-soft);
+      color: var(--warn);
+      margin-top: 14px;
+    }
+    .status-pill.ok { background: var(--success-soft); color: var(--success); }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 6px; }
+    .kpi-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    .section-title {
+      margin: 26px 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .icon-box.blue { background: #e0f2fe; color: #0284c7; }
+    .icon-box.green { background: #dcfce7; color: #15803d; }
+    .icon-box.amber { background: #fef3c7; color: #b45309; }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .track-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1 1 260px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+
+    .locker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .locker {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .locker strong { display: block; font-size: 1.05rem; }
+    .locker span { font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="2" width="18" height="20" rx="3" />
+            <circle cx="12" cy="13" r="4.5" />
+            <circle cx="8" cy="6.5" r="1" fill="currentColor" />
+            <circle cx="11.5" cy="6.5" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1>Aang's Laundry &amp; Express</h1>
+          <p>Portal Tracking Pelanggan, Katalog Tarif &amp; Status Sinkronisasi Cloud</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnPing" class="primary" type="button">Tes Koneksi Apps Script</button>
+        <a class="btn" id="linkSheets" href="https://docs.google.com/spreadsheets/d/1vdWNaTwH7jd6S30vkCuay1Dn1fYaaWb5AEUrkq7JSXE/edit?usp=sharing" target="_blank" rel="noopener">Google Sheets</a>
+        <a class="btn" id="linkDrive" href="https://drive.google.com/drive/folders/18HudeeMHBnS_9NRx06xngucIvC5AB3Hs?usp=sharing" target="_blank" rel="noopener">Google Drive</a>
+      </div>
+    </header>
+
+    <div id="connStatus" class="status-pill">Menunggu cek koneksi Apps Script...</div>
+
+    <section class="grid-4" aria-label="Ringkasan">
+      <div class="card">
+        <div class="kpi-label">Arsitektur</div>
+        <div class="kpi-val">Odoo 20 + GAS</div>
+        <div class="kpi-sub">Web portal statis di GitHub Pages</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Layanan Aktif</div>
+        <div class="kpi-val">5 Paket</div>
+        <div class="kpi-sub">Kiloan, Express 6 Jam, Dry Clean</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Express Locker</div>
+        <div class="kpi-val">4 Unit</div>
+        <div class="kpi-sub">A-01, A-02, A-03, B-01</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Audit &amp; Foto</div>
+        <div class="kpi-val">Sheets &amp; Drive</div>
+        <div class="kpi-sub">Tracking order via No. Order</div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>Menu Utama Sistem Laundry</span>
+    </div>
+
+    <section class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <span class="tag">Info &amp; Audit</span>
+        </div>
+        <strong>Users &amp; Password</strong>
+        <p class="kpi-sub" style="margin:0;">Kelola akun staf &amp; reset password dilakukan di server Odoo 20 internal. Riwayat audit tercatat di tab <code>Audit_Log</code>.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-top">
+          <div class="icon-box blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+          </div>
+          <span class="tag">Live Lookup</span>
+        </div>
+        <strong>Tracking Cucian</strong>
+        <p class="kpi-sub" style="margin:0;">Cek status cucian, estimasi SLA, loker, dan link foto terima/packing langsung dari Google Sheets.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-top">
+          <div class="icon-box amber" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <line x1="12" y1="3" x2="12" y2="21" />
+              <line x1="8" y1="9" x2="9" y2="9" />
+              <line x1="15" y1="9" x2="16" y2="9" />
+            </svg>
+          </div>
+          <span class="tag">4 Loker</span>
+        </div>
+        <strong>Express Locker</strong>
+        <p class="kpi-sub" style="margin:0;">Pengambilan mandiri untuk order express, sepatu, maupun bedcover.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-top">
+          <div class="icon-box green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <span class="tag">Cloud Sync</span>
+        </div>
+        <strong>Drive &amp; Sheets Sync</strong>
+        <p class="kpi-sub" style="margin:0;">Sinkronisasi otomatis order, loker, tarif, dan foto before/after melalui Apps Script.</p>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>Lacak Status Order Cucian</span>
+    </div>
+    <section class="card">
+      <form id="trackForm" class="track-box">
+        <input id="orderInput" type="text" placeholder="Masukkan No. Order, contoh: LDR/2026/0001" required />
+        <button class="primary" type="submit">Cari Order</button>
+      </form>
+      <div id="trackResult" class="result-box">Masukkan nomor order lalu klik <strong>Cari Order</strong>.</div>
+    </section>
+
+    <div class="section-title">
+      <span>Master Layanan &amp; Tarif</span>
+    </div>
+    <section class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Layanan</th>
+            <th>Kategori</th>
+            <th>Satuan</th>
+            <th>Tarif</th>
+            <th>Estimasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cuci Komplit Reguler (Cuci + Kering + Setrika)</td><td>Laundry Kiloan</td><td>kg</td><td>Rp 8.000</td><td>48 jam</td></tr>
+          <tr><td>Cuci Komplit Express 6 Jam</td><td>Express / Locker</td><td>kg</td><td>Rp 15.000</td><td>6 jam</td></tr>
+          <tr><td>Dry Clean Jas / Blazer / Kebaya</td><td>Dry Clean / Satuan</td><td>pcs</td><td>Rp 35.000</td><td>48 jam</td></tr>
+          <tr><td>Cuci Bedcover / Selimut Besar</td><td>Dry Clean / Satuan</td><td>pcs</td><td>Rp 40.000</td><td>72 jam</td></tr>
+          <tr><td>Deep Clean Sepatu Sneakers</td><td>Dry Clean / Satuan</td><td>pasang</td><td>Rp 45.000</td><td>48 jam</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="section-title">
+      <span>Daftar Express Locker</span>
+    </div>
+    <section class="locker-grid">
+      <div class="locker"><strong>A-01</strong><span>Express Locker A-01 · Small (&lt;= 5 Kg)</span></div>
+      <div class="locker"><strong>A-02</strong><span>Express Locker A-02 · Medium (6-10 Kg)</span></div>
+      <div class="locker"><strong>A-03</strong><span>Express Locker A-03 · Medium (6-10 Kg)</span></div>
+      <div class="locker"><strong>B-01</strong><span>Express Locker B-01 · Large / Bedcover</span></div>
+    </section>
+
+    <footer>
+      Aang's Laundry &amp; Express · A'ang Syahroni · GitHub Pages Portal
+    </footer>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0dmR_D6HrgYRhEwI2ahaT2Xkhcpws90ug1xdXI-glaltzhmzgqZYGWA2_jFrmOjog/exec';
+
+    const connStatus = document.getElementById('connStatus');
+    const trackResult = document.getElementById('trackResult');
+
+    async function pingAppsScript() {
+      connStatus.className = 'status-pill';
+      connStatus.textContent = 'Mengecek koneksi ke Google Apps Script...';
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=ping`);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          connStatus.className = 'status-pill ok';
+          connStatus.textContent = `Terhubung · Sheet: ${data.spreadsheet_name || '-'} · Folder: ${data.drive_folder_name || '-'}`;
+        } else {
+          connStatus.textContent = `Respon error: ${data.message || 'Unknown'}`;
+        }
+      } catch (err) {
+        connStatus.textContent = `Gagal terhubung ke Apps Script (${err.message})`;
+      }
+    }
+
+    document.getElementById('btnPing').addEventListener('click', pingAppsScript);
+
+    document.getElementById('trackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const orderNo = document.getElementById('orderInput').value.trim();
+      if (!orderNo) return;
+      trackResult.textContent = `Mencari order ${orderNo}...`;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=track&order=${encodeURIComponent(orderNo)}`);
+        const data = await res.json();
+        if (data.status === 'ok' && data.order) {
+          const o = data.order;
+          trackResult.innerHTML = [
+            `<strong>No. Order:</strong> ${o.no_order}`,
+            `<strong>Pelanggan:</strong> ${o.pelanggan}`,
+            `<strong>Layanan:</strong> ${o.tipe_order} · <strong>Berat:</strong> ${o.berat_kg} kg · <strong>Locker:</strong> ${o.locker}`,
+            `<strong>Status Cucian:</strong> ${o.status_cucian} · <strong>Pembayaran:</strong> ${o.status_bayar}`,
+            `<strong>Total Tagihan:</strong> Rp ${Number(o.total_tagihan || 0).toLocaleString('id-ID')}`,
+            `<strong>Estimasi SLA:</strong> ${o.estimasi_sla || '-'}`,
+            o.foto_terima ? `<strong>Foto Terima:</strong> <a href="${o.foto_terima}" target="_blank" rel="noopener">Lihat Drive</a>` : '',
+            o.foto_packing ? `<strong>Foto Packing:</strong> <a href="${o.foto_packing}" target="_blank" rel="noopener">Lihat Drive</a>` : ''
+          ].filter(Boolean).join('<br>');
+        } else {
+          trackResult.textContent = data.message || 'Order tidak ditemukan.';
+        }
+      } catch (err) {
+        trackResult.textContent = `Gagal melacak order: ${err.message}`;
+      }
+    });
+
+    pingAppsScript();
+  </script>
+</body>
+</html>
